@@ -41,6 +41,7 @@ Missing a cancer is worse than a false alarm, so the cut-off is set to catch at 
 pip install -r requirements.txt
 python -m service.train
 uvicorn service.app:app      # then open http://localhost:8000/docs
+streamlit run demo.py        # interactive demo
 pytest -q
 ```
 

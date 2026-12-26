@@ -1,5 +1,3 @@
-import hashlib
-import json
 import logging
 import os
 import time
@@ -7,23 +5,15 @@ from collections import deque
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-import joblib
 import numpy as np
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, FiniteFloat
 
 from .drift import report
+from .registry import load
 
 log = logging.getLogger("service")
 state = {}
-
-
-def load(folder):
-    card = json.loads((folder / "card.json").read_text())
-    raw = (folder / "model.joblib").read_bytes()
-    if hashlib.sha256(raw).hexdigest() != card["sha256"]:
-        raise RuntimeError("model file does not match its card")
-    return joblib.load(folder / "model.joblib"), card
 
 
 @asynccontextmanager
