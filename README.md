@@ -13,6 +13,8 @@ flowchart LR
   C -- pass --> D[Save with a model card] --> E[API] --> F[Drift monitor]
 ```
 
+**[Try it live](https://sulemanliaqat17-maker-mlops-model-service-demo-oaao5w.streamlit.app)**. If it is asleep, press the button and give it a minute to wake up.
+
 ## The model
 
 It flags breast tumours that need review, using 30 measurements from the public Wisconsin dataset that ships with scikit-learn.
